@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-Cloud Shuttler Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <div class="icon">🚀</div>
+                <h1>Zero-Cloud <span>Shuttler</span></h1>
+            </div>
+            <div id="status-badge" class="status peer">Peer Mode</div>
+        </header>
+
+        <main>
+            <section class="overview">
+                <div class="card stat">
+                    <h3>Discovered Peers</h3>
+                    <p id="peer-count">0</p>
+                </div>
+                <div class="card stat">
+                    <h3>Shared Files</h3>
+                    <p id="file-count">0</p>
+                </div>
+                <div class="card stat">
+                    <h3>Transfer Rate</h3>
+                    <p id="transfer-rate">0 MB/s</p>
+                </div>
+            </section>
+
+            <section class="content-grid">
+                <div class="card file-list">
+                    <div class="card-header">
+                        <h2>Available Files</h2>
+                        <button id="refresh-files" class="btn-icon">🔄</button>
+                    </div>
+                    <ul id="files-container">
+                        <li class="empty-msg">No files shared yet.</li>
+                    </ul>
+                </div>
+
+                <div class="card peer-list">
+                    <div class="card-header">
+                        <h2>Nearby Peers</h2>
+                    </div>
+                    <ul id="peers-container">
+                        <li class="empty-msg">Searching for peers...</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <div class="drop-zone" id="drop-zone">
+            <p>Drag files here to share with the network</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

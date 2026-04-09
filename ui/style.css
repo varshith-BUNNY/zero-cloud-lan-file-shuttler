@@ -1,0 +1,214 @@
+:root {
+    --primary: #00bcd4;
+    --secondary: #9c27b0;
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --text-main: #ffffff;
+    --text-muted: #b0bec5;
+    --accent: #ff4081;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-main);
+    overflow: hidden;
+}
+
+.glass-container {
+    width: 90%;
+    max-width: 1200px;
+    height: 85vh;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo h1 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.status {
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status.peer {
+    background: rgba(0, 188, 212, 0.2);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+}
+
+.status.root {
+    background: rgba(156, 39, 176, 0.2);
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    box-shadow: 0 0 15px var(--secondary);
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    flex: 1;
+    overflow: hidden;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    font-size: 20px;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+ul {
+    list-style: none;
+    overflow-y: auto;
+    height: 100%;
+}
+
+li {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.empty-msg {
+    color: var(--text-muted);
+    justify-content: center;
+    border: none;
+    height: 100%;
+}
+
+.meta {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.source {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.drop-zone {
+    height: 80px;
+    border: 2px dashed var(--glass-border);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.drop-zone * {
+    pointer-events: none;
+}
+
+.drop-zone:hover, .drop-zone.active {
+    background: rgba(0, 187, 212, 0.1);
+    border-color: var(--primary);
+    color: var(--text-main);
+}
+
+.drop-zone.active p {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#status-badge.root {
+    animation: pulse 2s infinite ease-in-out;
+}
